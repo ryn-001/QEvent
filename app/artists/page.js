@@ -21,6 +21,7 @@ function Artists(){
         getData();
     }, [])
 
+
     return <div className="artists flex flex-wrap justify-center gap-6 p-4">
         {artists.map((ele,idx) => <ArtistCard key={idx} artistData={ele}/>)}
     </div>

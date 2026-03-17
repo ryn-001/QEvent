@@ -2,27 +2,56 @@
 
 import EventCard from "@/components/EventCard"; 
 import axios from "axios";
-import {useState,useEffect} from "react";
+import { useState, useEffect } from "react";
+import { useSearchParams } from "next/navigation";
 
-function Events(){
-    const [events,setEvents] = useState([]);
-    
-    useEffect(() => {
-        const getApi = async () => {
-            try{
-                const res = await axios.get("https://qevent-backend.labs.crio.do/artists");
-                setEvents(res.data);
-            }catch(e){
-                console.error("An error occured : " + e.message);
-            }
-        }
+function Events() {
+  const [events, setEvents] = useState([]);
 
-        getApi();
-    }, [])
+  const searchParams = useSearchParams();
 
-    return <div className="events flex flex-wrap justify-center gap-6 p-4">
-        {events.map((ele,idx) => <EventCard key={idx} eventData={ele}/>)}
+  const artist = searchParams.get("artist") || "";
+  const tag = searchParams.get("tag") || "";
+
+  let filteredEvents = events;
+
+  if (artist) {
+    filteredEvents = events.filter(
+      (event) =>
+        event.artist?.toLowerCase().trim() ===
+        artist.toLowerCase().trim()
+    );
+  } else if (tag) {
+    filteredEvents = events.filter(
+      (event) =>
+        event.tags?.some(
+          (t) => t.toLowerCase() === tag.toLowerCase()
+        )
+    );
+  }
+
+  useEffect(() => {
+    const getApi = async () => {
+      try {
+        const res = await axios.get(
+          "https://qevent-backend.labs.crio.do/events"
+        );
+        setEvents(res.data);
+      } catch (e) {
+        console.error("An error occured : " + e.message);
+      }
+    };
+
+    getApi();
+  }, []);
+
+  return (
+    <div className="events flex flex-wrap justify-center gap-6 p-4">
+      {filteredEvents.map((event, index) => (
+        <EventCard key={index} eventData={event} />
+      ))}
     </div>
+  );
 }
 
 export default Events;
