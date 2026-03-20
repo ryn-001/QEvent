@@ -45,6 +45,7 @@ function Events() {
     getApi();
   }, []);
 
+
   return (
     <div className="events flex flex-wrap justify-center gap-6 p-4">
       {filteredEvents.map((event, index) => (
