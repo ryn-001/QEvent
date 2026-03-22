@@ -1,7 +1,7 @@
 "use client"
 import axios from "axios";
 import {useState,useEffect} from "react"
-import Tag from "@/components/Tag";
+import Tag from "../../components/Tag";
 
 function Tags(){
     const [tags,setTags] = useState([]);

@@ -1,13 +1,12 @@
 "use client";
 
-import EventCard from "@/components/EventCard"; 
+import EventCard from "../../components/EventCard"; 
 import axios from "axios";
-import { useState, useEffect } from "react";
+import { useState, useEffect, Suspense } from "react"; 
 import { useSearchParams } from "next/navigation";
 
-function Events() {
+function EventsList() {
   const [events, setEvents] = useState([]);
-
   const searchParams = useSearchParams();
 
   const artist = searchParams.get("artist") || "";
@@ -38,13 +37,12 @@ function Events() {
         );
         setEvents(res.data);
       } catch (e) {
-        console.error("An error occured : " + e.message);
+        console.error("An error occurred : " + e.message);
       }
     };
 
     getApi();
   }, []);
-
 
   return (
     <div className="events flex flex-wrap justify-center gap-6 p-4">
@@ -55,4 +53,10 @@ function Events() {
   );
 }
 
-export default Events;
+export default function EventsPage() {
+  return (
+    <Suspense fallback={<div className="text-center p-10">Loading events...</div>}>
+      <EventsList />
+    </Suspense>
+  );
+}
